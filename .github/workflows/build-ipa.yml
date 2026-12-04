@@ -8,6 +8,7 @@ permissions:
 
 jobs:
   build:
+    environment: 13126801998
     runs-on: macos-15
     timeout-minutes: 30
     env:
@@ -124,3 +125,4 @@ jobs:
           if [[ -n "${KEYCHAIN_PATH:-}" ]]; then security delete-keychain "$KEYCHAIN_PATH"; fi
           if [[ -n "${PROFILE_UUID:-}" ]]; then rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"; fi
           rm -f "$RUNNER_TEMP/distribution.p12" "$RUNNER_TEMP/profile.mobileprovision" "$RUNNER_TEMP/profile.plist" "$RUNNER_TEMP/keychain-password"
+
