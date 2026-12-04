@@ -12,8 +12,8 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 30
     env:
-      IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
-      IOS_BUNDLE_ID: ${{ secrets.IOS_BUNDLE_ID }}
+      IOS_TEAM_ID: ${{ vars.IOS_TEAM_ID }}
+      IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
     steps:
       - name: Check out project
         uses: actions/checkout@v4
