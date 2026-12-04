@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>马卡龙方块</title>
+  <link rel="stylesheet" href="./src/style.css" />
+
+
+</head>
+<body>
+  <div id="stage">
+    <div id="world">
+      <div id="bg"></div>
+
+      <!-- 左栏 -->
+      <div id="left">
+        <img id="logo" alt="马卡龙方块" />
+        <div class="panel" id="scorePanel">
+          <div class="stat"><img class="ico" data-src="assets/images/ui/icon_star.webp" alt="" /><span id="score">0</span></div>
+          <div class="stat best"><img class="ico" data-src="assets/images/ui/icon_crown.webp" alt="" /><span id="best">0</span></div>
+        </div>
+        <div class="panel" id="itemPanel">
+          <div class="itemHead">道具 <span id="drawHint">再得 <b id="drawLeft">100</b> 分抽奖</span></div>
+          <div id="drawBar"><i id="drawFill"></i></div>
+          <div id="itemRow">
+            <button class="itemSlot" data-item="bomb" title="炸弹：炸掉 2×2 共 4 格"><img data-src="assets/images/items/item_bomb.webp" alt="炸弹" /><span class="cnt">0</span><span class="nm">炸弹</span></button>
+            <button class="itemSlot" data-item="broom" title="清理扫帚：任选两个方块清掉"><img data-src="assets/images/items/item_broom.webp" alt="清理扫帚" /><span class="cnt">0</span><span class="nm">扫帚</span></button>
+            <button class="itemSlot" data-item="wand" title="魔法棒：点一下清除一个方块"><img data-src="assets/images/items/item_wand.webp" alt="魔法棒" /><span class="cnt">0</span><span class="nm">魔法棒</span></button>
+            <button class="itemSlot" data-item="super" title="超级炸弹：炸掉 3×3 共 9 格"><img data-src="assets/images/items/item_super.webp" alt="超级炸弹" /><span class="cnt">0</span><span class="nm">超级炸弹</span></button>
+          </div>
+        </div>
+        <div id="comboSlot"></div>
+      </div>
+
+      <!-- 棋盘 -->
+      <div id="boardWrap">
+        <div class="panel" id="board">
+          <div id="cells"></div>
+          <div id="tiles"></div>
+          <div id="fx"></div>
+        </div>
+      </div>
+
+      <!-- 右栏 -->
+      <div id="right">
+        <div class="panel" id="nextPanel">
+          <div class="cap">下一批</div>
+          <div id="nextRow"></div>
+        </div>
+        <div id="tools">
+          <button class="iconBtn" id="btnRestart" title="重新开始"><img data-src="assets/images/ui/icon_restart.webp" alt="重新开始" /></button>
+          <button class="iconBtn" id="btnSound" title="声音开关"><img id="soundImg" data-src="assets/images/ui/icon_sound_on.webp" alt="声音" /></button>
+          <button class="iconBtn" id="btnHelp" title="玩法说明"><img data-src="assets/images/ui/icon_help.webp" alt="玩法" /></button>
+        </div>
+      </div>
+
+      <div id="toast"></div>
+      <div id="stamp"></div>
+      <div id="confetti"></div>
+    </div>
+
+    <!-- 帮助 -->
+    <div class="overlay" id="helpOverlay" hidden>
+      <div class="panel dialog" id="helpPanel">
+        <div class="dTitle">怎么玩</div>
+        <ol class="rules">
+          <li>点一个方块选中它，再点一个空格，方块会沿着空格走过去（不能穿过别的方块）。</li>
+          <li>横、竖、斜线有 <b class="lenTxt">5</b> 个相同图案连成一线，就会消除并得分。</li>
+          <li>这一步没消除，棋盘会冒出 <b class="spawnTxt">3</b> 个新方块，右边能看到下一批是谁。</li>
+          <li>一次消得越多、连续回合都消除（连击），分数越高。</li>
+          <li>棋盘第一次塞满时有一次救场机会：选一种颜色连点 5 次，清掉棋盘上这种颜色的所有方块。</li>
+        </ol>
+        <div class="rules itemRules">
+          <b>道具</b>：每得 100 分拉一次糖果老虎机：三个相同得炸弹，两个相同得扫帚，三个都不同得魔法棒，三个魔法炸弹得超级炸弹（炸掉 3×3 共 9 格）！<br />
+          炸弹：炸掉 2×2 范围的方块　扫帚：任选两个方块清掉　魔法棒：点一下清掉一个方块。<br />
+          用道具不算回合，不会冒出新方块；救场机会用掉后，棋盘再次被填满就游戏结束——记得趁早用道具腾地方。
+        </div>
+        <button class="candyBtn" id="btnHelpClose">知道啦</button>
+      </div>
+    </div>
+
+    <!-- 结算 -->
+    <div class="overlay" id="overOverlay" hidden>
+      <div class="panel dialog" id="overPanel">
+        <div class="dTitle">游戏结束</div>
+        <div class="overReason">棋盘再次被填满啦</div>
+        <div class="finalRow"><img class="ico big" data-src="assets/images/ui/icon_star.webp" alt="" /><span id="finalScore">0</span></div>
+        <div class="finalBest"><img class="ico" data-src="assets/images/ui/icon_crown.webp" alt="" /><span id="finalBest">0</span></div>
+        <div id="recordStamp">新纪录</div>
+        <button class="candyBtn" id="btnAgain">再来一局</button>
+      </div>
+    </div>
+
+    <!-- 道具抽奖 -->
+    <div class="overlay" id="drawOverlay" hidden>
+      <div class="panel dialog wide" id="drawPanel">
+        <div class="dTitle">糖果老虎机</div>
+        <div id="slotMachine">
+          <div id="slotLights"></div>
+          <div id="reels">
+            <div class="reel"><div class="strip"></div></div>
+            <div class="reel"><div class="strip"></div></div>
+            <div class="reel"><div class="strip"></div></div>
+            <div id="payline"></div>
+          </div>
+          <div id="lever"><i class="stick"></i><i class="knob"></i></div>
+        </div>
+        <div id="payTable">
+          <div class="pay"><span class="pat"><img class="p7" data-src="assets/images/items/tile_green.webp" alt="" /><img class="p7" data-src="assets/images/items/tile_green.webp" alt="" /><img class="p7" data-src="assets/images/items/tile_green.webp" alt="" /></span><img data-src="assets/images/items/item_bomb.webp" alt="" /><em>炸弹</em></div>
+          <div class="pay"><span class="pat"><img class="p7" data-src="assets/images/items/tile_yellow.webp" alt="" /><img class="p7" data-src="assets/images/items/tile_yellow.webp" alt="" /><img class="p7" data-src="assets/images/items/tile_blue.webp" alt="" /></span><img data-src="assets/images/items/item_broom.webp" alt="" /><em>扫帚</em></div>
+          <div class="pay"><span class="pat"><img class="p7" data-src="assets/images/items/tile_pink.webp" alt="" /><img class="p7" data-src="assets/images/items/tile_cyan.webp" alt="" /><img class="p7" data-src="assets/images/items/tile_purple.webp" alt="" /></span><img data-src="assets/images/items/item_wand.webp" alt="" /><em>魔法棒</em></div>
+          <div class="pay jack"><span class="pat"><img class="p7" data-src="assets/images/items/item_super.webp" alt="" /><img class="p7" data-src="assets/images/items/item_super.webp" alt="" /><img class="p7" data-src="assets/images/items/item_super.webp" alt="" /></span><img data-src="assets/images/items/item_super.webp" alt="" /><em>超级炸弹</em></div>
+        </div>
+        <div id="drawResult">&nbsp;</div>
+        <button class="candyBtn" id="btnDraw">拉一下!</button>
+      </div>
+    </div>
+
+    <!-- 棋盘满：救场 -->
+    <div class="overlay" id="rescueOverlay" hidden>
+      <div class="panel dialog wide" id="rescuePanel">
+        <div class="dTitle">棋盘满啦！救场机会</div>
+        <div class="dText">本局仅一次：选一种颜色，连续点它 5 次，清掉棋盘上这种颜色的全部方块</div>
+        <div id="rescueColors"></div>
+        <div id="rescuePips"><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></div>
+        <div id="rescueTip">选一种颜色，连点它 5 次！</div>
+      </div>
+    </div>
+
+    <!-- 道具使用提示 -->
+    <div id="itemBanner" hidden><span id="itemBannerTxt"></span><button id="btnItemCancel">取消</button></div>
+
+    <!-- 确认重开 -->
+    <div class="overlay" id="confirmOverlay" hidden>
+      <div class="panel dialog small">
+        <div class="dTitle">重新开始？</div>
+        <div class="dText">当前这局会被放弃</div>
+        <div class="btnRow">
+          <button class="candyBtn alt" id="btnNo">继续玩</button>
+          <button class="candyBtn" id="btnYes">重开</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 加载 / 开始 -->
+    <div id="loading">
+      <div id="loadInner">
+        <img id="loadLogo" alt="马卡龙方块" />
+        <div id="loadBar"></div>
+        <button class="candyBtn" id="btnStart" disabled>开始游戏</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var W = 1280, H = 720, st = document.getElementById('stage');
+      function fit() {
+        var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+        st.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+      }
+      fit();
+      window.addEventListener('resize', fit);
+    })();
+  </script>
+  <script src="./src/main.js"></script>
+</body>
+</html>

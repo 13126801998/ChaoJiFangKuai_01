@@ -1,0 +1,22 @@
+# 马卡龙方块 iOS 工程
+
+这是由原始网页游戏整理出的原生 iOS 工程。游戏页面、图片和音效均随应用本地打包；应用外壳使用 Swift 与 WKWebView，固定横屏显示。
+
+## 云端生成 IPA（GitHub Actions）
+
+工程附带一个手动触发的 macOS 构建流程。它只会在你手动运行工作流时构建；默认生成 Ad Hoc 签名 IPA，供已登记到描述文件的 iPhone 安装。
+
+1. 将整个工程放入你自己的**私有 GitHub 仓库**。工作流使用 GitHub 托管的 macOS 15 runner；私有仓库的 Actions 额度/计费按 GitHub 账户计划执行。
+2. 在仓库 **Settings → Secrets and variables → Actions** 中设置变量 `IOS_TEAM_ID`、`IOS_BUNDLE_ID`，并设置 secrets `IOS_CERTIFICATE_P12_BASE64`、`IOS_CERTIFICATE_PASSWORD`、`IOS_PROVISIONING_PROFILE_BASE64`。
+3. 证书和 Ad Hoc provisioning profile 必须来自同一个 Apple Developer 团队；profile 必须包含该 iPhone 的 UDID，Bundle ID 必须与 `IOS_BUNDLE_ID` 一致。不要把证书、密码或 profile 提交到仓库或聊天中。
+4. 在 **Actions → Build signed iOS IPA → Run workflow** 手动运行。成功后从运行页面下载 `MacaronBlocks-IPA` artifact，解压即可得到 IPA。
+
+要准备这些签名材料，需要有 Apple Developer Program 团队，以及该 iPhone 已登记到团队。生成出来的 IPA 只允许安装到 provisioning profile 中列出的设备。
+
+## Xcode 手动构建
+
+1. 在 Mac 上用 Xcode 打开 `MacaronBlocks.xcodeproj`。
+2. 在 **Signing & Capabilities** 里选择开发团队，并将 Bundle Identifier 改为团队下唯一的标识。
+3. 连接 iPhone 后点击 Run；要导出签名 IPA，可选 **Product → Archive** 后按分发方式导出。
+
+最低支持 iOS 15。
