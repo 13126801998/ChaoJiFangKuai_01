@@ -7,7 +7,7 @@
 工程附带一个手动触发的 macOS 构建流程。它只会在你手动运行工作流时构建；默认生成 Ad Hoc 签名 IPA，供已登记到描述文件的 iPhone 安装。
 
 1. 本项目将放在公开 GitHub 仓库中，因此源代码、图片和音效都能被他人查看。工作流使用 GitHub 托管的 macOS 15 runner，只会在你手动启动时运行。
-2. 在仓库 **Settings → Environments → 13126801998** 中设置 Environment variables `IOS_TEAM_ID`、`IOS_BUNDLE_ID`，并设置 Environment secrets `IOS_CERTIFICATE_P12_BASE64`、`IOS_CERTIFICATE_PASSWORD`、`IOS_PROVISIONING_PROFILE_BASE64`。每一项都要分别填写正确的名称和对应值。
+2. 在仓库 **Settings → Environments → 13126801998** 的 Environment secrets 中分别设置 `IOS_TEAM_ID`、`IOS_BUNDLE_ID`、`IOS_CERTIFICATE_P12_BASE64`、`IOS_CERTIFICATE_PASSWORD`、`IOS_PROVISIONING_PROFILE_BASE64`。每一项都要分别填写正确的名称和对应值；工作流会从这个环境读取这些机密。
 3. 证书和 Ad Hoc provisioning profile 必须来自同一个 Apple Developer 团队；profile 必须包含该 iPhone 的 UDID，Bundle ID 必须与 `IOS_BUNDLE_ID` 一致。不要把证书、密码或 profile 提交到仓库或聊天中。
 4. 在 **Actions → Build signed iOS IPA → Run workflow** 手动运行。成功后从运行页面下载 `MacaronBlocks-IPA` artifact，解压即可得到 IPA。
 
