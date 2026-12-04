@@ -1,0 +1,64 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {};
+  objectVersion = 56;
+  objects = {
+    6686FF7B5CB54736BBF4530C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD0D1BE48084425A97BF4FC /* AppDelegate.swift */; };
+    843B54644CDD4762A6DE0B65 /* WebGame in Resources */ = {isa = PBXBuildFile; fileRef = EA7F66944A604922AA50CECC /* WebGame */; };
+    985798AF4B4C488690FA8D75 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F8D971CBF12E40CEBD280EEA /* Assets.xcassets */; };
+    E954108D1AF24EA9B871CFFC /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3B741E4D63614B6F8C11E42F /* UIKit.framework */; };
+    4F23D2529A5C4724B0E40E6A /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76B83311EEC24F83A4EAC7C7 /* WebKit.framework */; };
+
+    3AD0D1BE48084425A97BF4FC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacaronBlocks/AppDelegate.swift; sourceTree = "<group>"; };
+    601DE9CF13554F9C8BA09C1C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = MacaronBlocks/Info.plist; sourceTree = "<group>"; };
+    EA7F66944A604922AA50CECC /* WebGame */ = {isa = PBXFileReference; lastKnownFileType = folder; path = MacaronBlocks/WebGame; sourceTree = "<group>"; };
+    F8D971CBF12E40CEBD280EEA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = MacaronBlocks/Assets.xcassets; sourceTree = "<group>"; };
+    C630C958198F4F91AE442AE8 /* MacaronBlocks.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacaronBlocks.app; sourceTree = BUILT_PRODUCTS_DIR; };
+    3B741E4D63614B6F8C11E42F /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+    76B83311EEC24F83A4EAC7C7 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+
+    3DB96F817F5D4740B658608E = {isa = PBXGroup; children = (1DEBB996142C43729C384134 /* Products */, 3AD0D1BE48084425A97BF4FC /* AppDelegate.swift */, 601DE9CF13554F9C8BA09C1C /* Info.plist */, EA7F66944A604922AA50CECC /* WebGame */, F8D971CBF12E40CEBD280EEA /* Assets.xcassets */,); sourceTree = "<group>"; };
+    1DEBB996142C43729C384134 /* Products */ = {isa = PBXGroup; children = (C630C958198F4F91AE442AE8 /* MacaronBlocks.app */,); name = Products; sourceTree = "<group>"; };
+
+    0443523364A74D92922C50C1 /* Project object */ = {
+      isa = PBXProject;
+      attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; TargetAttributes = { 219E35D3E9F5442EAADE579D = {CreatedOnToolsVersion = 15.0; }; }; };
+      buildConfigurationList = A0759947276C43FF8117F75A /* Build configuration list for PBXProject */;
+      compatibilityVersion = "Xcode 14.0";
+      developmentRegion = zh_CN;
+      hasScannedForEncodings = 0;
+      knownRegions = (en, Base, zh_CN,);
+      mainGroup = 3DB96F817F5D4740B658608E;
+      productRefGroup = 1DEBB996142C43729C384134 /* Products */;
+      projectDirPath = "";
+      projectRoot = "";
+      targets = (219E35D3E9F5442EAADE579D /* MacaronBlocks */,);
+    };
+
+    219E35D3E9F5442EAADE579D /* MacaronBlocks */ = {
+      isa = PBXNativeTarget;
+      buildConfigurationList = F95C30FA1CAD491699948442 /* Build configuration list for PBXNativeTarget */;
+      buildPhases = (DA26326092D6469A92A874CD /* Sources */, 1DCBB8B6DA004375831323E7 /* Frameworks */, EAA2149BC9C6483D88F25E34 /* Resources */,);
+      buildRules = ();
+      dependencies = ();
+      name = MacaronBlocks;
+      productName = MacaronBlocks;
+      productReference = C630C958198F4F91AE442AE8 /* MacaronBlocks.app */;
+      productType = "com.apple.product-type.application";
+    };
+
+    DA26326092D6469A92A874CD /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (6686FF7B5CB54736BBF4530C /* AppDelegate.swift in Sources */,); runOnlyForDeploymentPostprocessing = 0; };
+    1DCBB8B6DA004375831323E7 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (E954108D1AF24EA9B871CFFC /* UIKit.framework in Frameworks */, 4F23D2529A5C4724B0E40E6A /* WebKit.framework in Frameworks */,); runOnlyForDeploymentPostprocessing = 0; };
+    EAA2149BC9C6483D88F25E34 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (843B54644CDD4762A6DE0B65 /* WebGame in Resources */, 985798AF4B4C488690FA8D75 /* Assets.xcassets in Resources */,); runOnlyForDeploymentPostprocessing = 0; };
+
+    A0759947276C43FF8117F75A /* Build configuration list for PBXProject */ = {isa = XCConfigurationList; buildConfigurations = (704821DFF8C84D1887D5B934 /* Debug */, 4C2764A6503B44A1ADFE5AFF /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    704821DFF8C84D1887D5B934 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+    4C2764A6503B44A1ADFE5AFF /* Release */ = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+
+    F95C30FA1CAD491699948442 /* Build configuration list for PBXNativeTarget */ = {isa = XCConfigurationList; buildConfigurations = (DD1C840E39594805B6631D7B /* Debug */, 5AE740ADBF09400FA7179E85 /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    DD1C840E39594805B6631D7B /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = MacaronBlocks/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.macaronblocks; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+    5AE740ADBF09400FA7179E85 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = MacaronBlocks/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; PRODUCT_BUNDLE_IDENTIFIER = com.example.macaronblocks; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+  };
+  rootObject = 0443523364A74D92922C50C1 /* Project object */;
+}

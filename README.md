@@ -20,4 +20,3 @@
 3. 连接 iPhone 后点击 Run；要导出签名 IPA，可选 **Product → Archive** 后按分发方式导出。
 
 最低支持 iOS 15。
-
